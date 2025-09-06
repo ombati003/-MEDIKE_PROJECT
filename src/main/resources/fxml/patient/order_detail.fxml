@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17"
+  xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.pharmacy.controller.patient.OrderDetailController">
+  <padding>
+    <Insets top="20" right="20" bottom="20" left="20" />
+  </padding>
+
+  <!-- Header Section -->
+  <HBox spacing="10">
+    <Label text="Order Details" />
+    <Label fx:id="orderIdLabel" text="" />
+  </HBox>
+
+  <HBox spacing="10">
+    <Label text="Order Date:" />
+    <Label fx:id="orderDateLabel" text="" />
+  </HBox>
+
+  <HBox spacing="10">
+    <Label text="Status:" />
+    <Label fx:id="statusLabel" text="" />
+  </HBox>
+
+  <HBox spacing="10">
+    <Label text="Prescription ID:" />
+    <Label fx:id="prescriptionIdLabel" text="" />
+  </HBox>
+
+  <!-- Order Items Table -->
+  <Label text="Order Items:" />
+  <TableView fx:id="orderItemsTable">
+    <columns>
+      <TableColumn fx:id="medicineNameColumn" text="Medicine" prefWidth="200" />
+      <TableColumn fx:id="quantityColumn" text="Quantity" prefWidth="80" />
+      <TableColumn fx:id="priceColumn" text="Price" prefWidth="100" />
+      <TableColumn fx:id="totalColumn" text="Total" prefWidth="100" />
+    </columns>
+  </TableView>
+
+  <!-- Totals Section -->
+  <HBox spacing="10">
+    <children>
+      <Label text="Consultation Fee:" />
+      <Label fx:id="consultationFeeLabel" text="\$500.00" />
+    </children>
+  </HBox>
+
+  <HBox spacing="10">
+    <children>
+      <Label text="Subtotal:" />
+      <Label fx:id="subtotalLabel" text="\$0.00" />
+    </children>
+  </HBox>
+
+  <HBox spacing="10">
+    <children>
+      <Label text="Total:" />
+      <Label fx:id="totalLabel" text="\$0.00" />
+    </children>
+  </HBox>
+
+  <!-- Delivery Address -->
+  <Label text="Delivery Address:" />
+  <TextArea fx:id="addressTextArea" prefHeight="80" wrapText="true" editable="false" />
+
+  <!-- Buttons -->
+  <HBox spacing="10">
+    <children>
+      <Button fx:id="viewReceiptButton" text="View Receipt" onAction="#handleViewReceipt" />
+      <Button fx:id="confirmDeliveryButton" text="Confirm Delivery" onAction="#handleConfirmDelivery" 
+          style="-fx-background-color: #3cb371; -fx-text-fill: white;" />
+      <Button fx:id="closeButton" text="Close" onAction="#handleClose" />
+    </children>
+  </HBox>
+</VBox>

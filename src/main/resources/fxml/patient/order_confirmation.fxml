@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.pharmacy.controller.patient.OrderConfirmationController">
+  <center>
+    <VBox alignment="CENTER" spacing="20.0">
+      <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+      </padding>
+      <Label text="✓" textFill="#3cb371">
+        <font>
+          <Font size="72.0" />
+        </font>
+      </Label>
+      <Label text="Order Placed Successfully!">
+        <font>
+          <Font name="System Bold" size="24.0" />
+        </font>
+      </Label>
+      <Label text="Your order has been placed and is being processed." />
+      <HBox alignment="CENTER" spacing="10.0">
+        <Label text="Order ID:" />
+        <Label fx:id="orderIdLabel" text="" />
+      </HBox>
+      <HBox alignment="CENTER" spacing="10.0">
+        <Button fx:id="viewReceiptButton" mnemonicParsing="false" onAction="#handleViewReceipt"
+          text="View Receipt" />
+        <Button fx:id="downloadReceiptButton" mnemonicParsing="false"
+          onAction="#handleDownloadReceipt"
+          text="Download Receipt" />
+      </HBox>
+    </VBox>
+  </center>
+  <bottom>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+      <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+      </padding>
+      <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleClose" text="Close" />
+    </HBox>
+  </bottom>
+</BorderPane>

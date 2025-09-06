@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane stylesheets="@../styles/main.css" xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.pharmacy.controller.ChatBoxController">
+
+    <top>
+        <VBox spacing="10.0" styleClass="chat-header">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+            <children>
+                <Label text="Chat Messages" styleClass="header-label">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Select Recipient:" />
+                        <ComboBox fx:id="recipientComboBox" prefWidth="200.0"
+                            promptText="Choose recipient..." />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="connectionStatusLabel" text="Disconnected"
+                            styleClass="connection-status, disconnected" />
+                        <Button fx:id="refreshButton" text="Refresh" onAction="#handleRefresh"
+                            styleClass="refresh-button" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0" styleClass="chat-content">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+            <children>
+                <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true" styleClass="chat-scroll-pane">
+                    <content>
+                        <ListView fx:id="messageListView" VBox.vgrow="ALWAYS"
+                            styleClass="message-list" />
+                    </content>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox styleClass="message-input-container">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+            <children>
+                <HBox spacing="10.0" alignment="CENTER" styleClass="message-input-box">
+                    <children>
+                        <TextField fx:id="messageField" HBox.hgrow="ALWAYS"
+                            promptText="Type your message here..."
+                            onAction="#handleSendMessage"
+                            styleClass="message-field" />
+                        <Button fx:id="sendButton" mnemonicParsing="false"
+                            onAction="#handleSendMessage"
+                            text="Send"
+                            styleClass="send-button" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </bottom>
+
+</BorderPane>

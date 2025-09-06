@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" 
+      xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.pharmacy.controller.admin.ManagePatientsController"
+      styleClass="patients-management"
+      spacing="10">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+    
+    <HBox styleClass="patient-search-box" spacing="10">
+        <TextField fx:id="searchField" 
+                   promptText="Search patients..." 
+                   styleClass="patient-search-field" 
+                   HBox.hgrow="ALWAYS"/>
+                   
+       <Button text="Add Patient" 
+                onAction="#handleAddPatientButton" 
+                styleClass="patient-action-button"/>
+       
+    </HBox>
+
+    <TableView fx:id="patientsTable" 
+               VBox.vgrow="ALWAYS" 
+               styleClass="patient-table">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID"/>
+            <TableColumn fx:id="firstNameColumn" text="First Name"/>
+            <TableColumn fx:id="lastNameColumn" text="Last Name"/>
+            <TableColumn fx:id="dobColumn" text="Date of Birth"/>
+            <TableColumn fx:id="genderColumn" text="Gender"/>
+            <TableColumn fx:id="contactColumn" text="Contact"/>
+            <TableColumn fx:id="emailColumn" text="Email"/>
+            <TableColumn fx:id="addressColumn" text="Address"/>
+            <TableColumn fx:id="actionsColumn" text="Actions"/>
+        </columns>
+    </TableView>
+
+    <VBox fx:id="formContainer" visible="false" managed="false">
+        <GridPane styleClass="patient-form" vgap="10" hgap="10">
+            <padding>
+                <Insets top="20" bottom="10"/>
+            </padding>
+
+            <Label text="Add/Edit Patient" styleClass="form-header" 
+                   GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="0"/>
+
+            <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="firstNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            
+            <Label text="Last Name:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <TextField fx:id="lastNameField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            
+            <Label text="Date of Birth:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <DatePicker fx:id="dobPicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            
+            <Label text="Gender:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+            <ComboBox fx:id="genderCombo" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+            
+            <Label text="Contact:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="contactField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            
+            <Label text="Email:" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+            <TextField fx:id="emailField" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+            
+            <Label text="Address:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextArea fx:id="addressArea" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4"/>
+
+            <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <TextField fx:id="usernameField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            
+            <Label text="Password:" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+            <PasswordField fx:id="passwordField" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT" 
+                  GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="6">
+                <Button text="Clear" onAction="#handleClear" styleClass="patient-action-button"/>
+                <Button text="Save" onAction="#handleSave" styleClass="patient-action-button,patient-add-button"/>
+            </HBox>
+        </GridPane>
+    </VBox>
+</VBox>

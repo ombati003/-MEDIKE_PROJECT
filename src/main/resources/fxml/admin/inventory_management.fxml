@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="980.0" xmlns="http://javafx.com/javafx/17"
+  xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.pharmacy.controller.admin.InventoryManagementController">
+  <children>
+    <VBox layoutX="14.0" layoutY="14.0" prefHeight="672.0" prefWidth="952.0"
+      AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0"
+      AnchorPane.topAnchor="14.0">
+      <children>
+        <Label text="Medicine Inventory Management" textFill="#0d3c61">
+          <font>
+            <Font name="System Bold" size="24.0" />
+          </font>
+          <VBox.margin>
+            <Insets bottom="10.0" />
+          </VBox.margin>
+        </Label>
+        <HBox spacing="20.0">
+          <children>
+            <VBox prefHeight="120.0" prefWidth="200.0"
+              style="-fx-background-color: white; -fx-background-radius: 5px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 5);">
+              <children>
+                <Label text="Total Medicines" textFill="#0d3c61">
+                  <font>
+                    <Font name="System Bold" size="16.0" />
+                  </font>
+                </Label>
+                <Label fx:id="totalMedicinesLabel" text="0" textFill="#0d3c61">
+                  <font>
+                    <Font size="24.0" />
+                  </font>
+                  <VBox.margin>
+                    <Insets top="10.0" />
+                  </VBox.margin>
+                </Label>
+              </children>
+              <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+              </padding>
+            </VBox>
+            <VBox prefHeight="120.0" prefWidth="200.0"
+              style="-fx-background-color: #ff9800; -fx-background-radius: 5px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 5);">
+              <children>
+                <Label text="Low Stock Alerts" textFill="WHITE">
+                  <font>
+                    <Font name="System Bold" size="16.0" />
+                  </font>
+                </Label>
+                <Label fx:id="lowStockLabel" text="0" textFill="WHITE">
+                  <font>
+                    <Font size="24.0" />
+                  </font>
+                  <VBox.margin>
+                    <Insets top="10.0" />
+                  </VBox.margin>
+                </Label>
+              </children>
+              <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+              </padding>
+            </VBox>
+            <VBox prefHeight="120.0" prefWidth="200.0"
+              style="-fx-background-color: #f44336; -fx-background-radius: 5px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 5);">
+              <children>
+                <Label text="Near Expiry" textFill="WHITE">
+                  <font>
+                    <Font name="System Bold" size="16.0" />
+                  </font>
+                </Label>
+                <Label fx:id="nearExpiryLabel" text="0" textFill="WHITE">
+                  <font>
+                    <Font size="24.0" />
+                  </font>
+                  <VBox.margin>
+                    <Insets top="10.0" />
+                  </VBox.margin>
+                </Label>
+              </children>
+              <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+              </padding>
+            </VBox>
+          </children>
+          <VBox.margin>
+            <Insets bottom="20.0" top="10.0" />
+          </VBox.margin>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+          <children>
+            <Label text="Filter View:" />
+            <ComboBox fx:id="filterComboBox" prefWidth="200.0" />
+            <TextField fx:id="searchField" prefHeight="30.0" prefWidth="300.0"
+              promptText="Search medicines..." />
+            <Button mnemonicParsing="false" onAction="#handleSearch" prefHeight="30.0" text="Search" />
+            <Button mnemonicParsing="false" onAction="#handleRefresh" prefHeight="30.0"
+              text="Refresh" />
+          </children>
+          <VBox.margin>
+            <Insets bottom="10.0" />
+          </VBox.margin>
+        </HBox>
+        <TableView fx:id="medicineTable" prefHeight="400.0" prefWidth="952.0" VBox.vgrow="ALWAYS">
+          <columns>
+            <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID" />
+            <TableColumn fx:id="nameColumn" prefWidth="150.0" text="Name" />
+            <TableColumn fx:id="descriptionColumn" prefWidth="200.0" text="Description" />
+            <TableColumn fx:id="priceColumn" prefWidth="80.0" text="Price" />
+            <TableColumn fx:id="quantityColumn" prefWidth="80.0" text="Quantity" />
+            <TableColumn fx:id="expiryColumn" prefWidth="120.0" text="Expiry Date" />
+            <TableColumn fx:id="manufacturerColumn" prefWidth="130.0" text="Manufacturer" />
+            <TableColumn fx:id="statusColumn" prefWidth="110.0" text="Status" />
+          </columns>
+          <VBox.margin>
+            <Insets bottom="10.0" />
+          </VBox.margin>
+        </TableView>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+          <children>
+            <Button mnemonicParsing="false" onAction="#handleAddMedicine" prefHeight="40.0"
+              prefWidth="120.0"
+              style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-font-weight: bold;"
+              text="Add Medicine" />
+            <Button mnemonicParsing="false" onAction="#handleUpdateStock" prefHeight="40.0"
+              prefWidth="120.0"
+              style="-fx-background-color: #757575; -fx-text-fill: white; -fx-font-weight: bold;"
+              text="Update Stock" />
+            <Button mnemonicParsing="false" onAction="#handleDeleteMedicine" prefHeight="40.0"
+              prefWidth="120.0"
+              style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;"
+              text="Delete" />
+          </children>
+          <VBox.margin>
+            <Insets top="10.0" />
+          </VBox.margin>
+        </HBox>
+      </children>
+    </VBox>
+  </children>
+</AnchorPane>

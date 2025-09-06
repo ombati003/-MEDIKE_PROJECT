@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+
+<VBox fx:id="dashboardContainer" spacing="20.0" alignment="CENTER"
+    xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.pharmacy.controller.admin.DashboardController">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+    </padding>
+
+    <children>
+        <Label text="Dashboard Overview:" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+        <GridPane hgap="20" vgap="20" alignment="CENTER">
+            <VBox styleClass="dashboard-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <children>
+                    <Label fx:id="doctorsCount" text="0"
+                        style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                    <Label text="Total Doctors" />
+                    <Button text="Manage Doctors" onAction="#handleManageDoctors"
+                        styleClass="card-button" />
+                </children>
+            </VBox>
+
+            <VBox styleClass="dashboard-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <children>
+                    <Label fx:id="patientsCount" text="0"
+                        style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                    <Label text="Total Patients" />
+                    <Button text="Manage Patients" onAction="#handleManagePatients"
+                        styleClass="card-button" />
+                </children>
+            </VBox>
+
+            <VBox styleClass="dashboard-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <children>
+                    <Label fx:id="medicinesCount" text="0"
+                        style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                    <Label text="Total Medicines" />
+                    <Button text="Manage Medicines" onAction="#handleManageMedicine"
+                        styleClass="card-button" />
+                </children>
+            </VBox>
+
+            <VBox styleClass="dashboard-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <children>
+                    <Label fx:id="ordersCount" text="0"
+                        style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                    <Label text="Total Orders" />
+                    <Button text="Manage Orders" onAction="#handleManageOrders"
+                        styleClass="card-button" />
+                </children>
+            </VBox>
+
+            <VBox styleClass="dashboard-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <children>
+                    <Label fx:id="chatsCount" text="0"
+                        style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                    <Label text="Total Chats" />
+                    <Button text="View Chats" onAction="#handleChats" styleClass="card-button" />
+                </children>
+            </VBox>
+        </GridPane>
+    </children>
+</VBox>

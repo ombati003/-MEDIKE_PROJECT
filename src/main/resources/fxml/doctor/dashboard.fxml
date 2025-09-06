@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+
+<VBox fx:id="dashboardContainer" spacing="20.0" alignment="CENTER"
+  xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.pharmacy.controller.doctor.DashboardOverviewController">
+  <padding>
+    <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+  </padding>
+
+  <children>
+    <Label text="Dashboard Overview:" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+    <GridPane hgap="20" vgap="20" alignment="CENTER">
+      <VBox styleClass="dashboard-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <children>
+          <Label fx:id="appointmentsCount" text="0"
+            style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+          <Label text="Today's Appointments" />
+          <Button text="View Appointments" onAction="#handleViewAppointments"
+            styleClass="card-button" />
+        </children>
+      </VBox>
+
+      <VBox styleClass="dashboard-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+        <children>
+          <Label fx:id="prescriptionsCount" text="0"
+            style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+          <Label text="Pending Prescriptions" />
+          <Button text="Manage Prescriptions" onAction="#handleManagePrescriptions"
+            styleClass="card-button" />
+        </children>
+      </VBox>
+
+      <VBox styleClass="dashboard-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+        <children>
+          <Label fx:id="patientsCount" text="5"
+            style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+          <Label text="My Patients" />
+          <Button text="View Patients" onAction="#handleViewPatients"
+            styleClass="card-button" />
+        </children>
+      </VBox>
+
+      <VBox styleClass="dashboard-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+        <children>
+          <Label fx:id="messagesCount" text="0"
+            style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+          <Label text="Unread Messages" />
+          <Button text="Open Chats" onAction="#handleOpenChat" styleClass="card-button" />
+        </children>
+      </VBox>
+    </GridPane>
+  </children>
+</VBox>

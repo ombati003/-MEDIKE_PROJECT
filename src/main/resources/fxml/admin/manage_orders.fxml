@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pharmacy.controller.admin.ManageOrdersController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Filter by Status:"/>
+        <ComboBox fx:id="statusFilter"/>
+    </HBox>
+
+    <SplitPane VBox.vgrow="ALWAYS" orientation="VERTICAL">
+        <VBox spacing="5">
+            <Label text="Orders" style="-fx-font-weight: bold"/>
+            <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="orderIdColumn" text="Order ID"/>
+                    <TableColumn fx:id="patientIdColumn" text="Patient ID"/>
+                    <TableColumn fx:id="orderDateColumn" text="Order Date"/>
+                    <TableColumn fx:id="totalAmountColumn" text="Total Amount"/>
+                    <TableColumn fx:id="statusColumn" text="Status"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Update Status" onAction="#handleUpdateStatus"/>
+                <Button text="Delete Order" onAction="#handleDeleteOrder"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Order Items" style="-fx-font-weight: bold"/>
+            <TableView fx:id="orderItemsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="medicineNameColumn" text="Medicine"/>
+                    <TableColumn fx:id="quantityColumn" text="Quantity"/>
+                    <TableColumn fx:id="priceColumn" text="Price Per Mg"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </SplitPane>
+</VBox>

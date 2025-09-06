@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.pharmacy.controller.admin.ManageDoctorsController"
+      styleClass="doctor-management">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox spacing="10" styleClass="search-box">
+        <TextField fx:id="searchField" promptText="Search doctors..." HBox.hgrow="ALWAYS"/>
+        <Button text="Add New Doctor" onAction="#handleAddDoctor" styleClass="button"/>
+    </HBox>
+
+    <TableView fx:id="doctorTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" />
+            <TableColumn fx:id="firstNameColumn" text="First Name" />
+            <TableColumn fx:id="lastNameColumn" text="Last Name" />
+            <TableColumn fx:id="specialtyColumn" text="Specialty" />
+            <TableColumn fx:id="contactColumn" text="Contact" />
+            <TableColumn fx:id="emailColumn" text="Email" />
+            <TableColumn fx:id="actionsColumn" text="Actions" />
+        </columns>
+    </TableView>
+
+    <VBox fx:id="formBox" spacing="10" visible="false" styleClass="form-box">
+        <VBox styleClass="form-field">
+            <Label text="Username" styleClass="form-label"/>
+            <TextField fx:id="usernameField"/>
+        </VBox>
+        
+        <VBox styleClass="form-field">
+            <Label text="Password" styleClass="form-label"/>
+            <PasswordField fx:id="passwordField"/>
+        </VBox>
+        
+        <VBox styleClass="form-field">
+            <Label text="First Name" styleClass="form-label"/>
+            <TextField fx:id="firstNameField"/>
+        </VBox>
+        
+        <VBox styleClass="form-field">
+            <Label text="Last Name" styleClass="form-label"/>
+            <TextField fx:id="lastNameField"/>
+        </VBox>
+        
+        <VBox styleClass="form-field">
+            <Label text="Specialty" styleClass="form-label"/>
+            <TextField fx:id="specialtyField"/>
+        </VBox>
+        
+        <VBox styleClass="form-field">
+            <Label text="Contact Number" styleClass="form-label"/>
+            <TextField fx:id="contactField"/>
+        </VBox>
+        
+        <VBox styleClass="form-field">
+            <Label text="Email" styleClass="form-label"/>
+            <TextField fx:id="emailField"/>
+        </VBox>
+        
+        <HBox spacing="10">
+            <Button text="Save" onAction="#handleSave" styleClass="button"/>
+            <Button text="Cancel" onAction="#handleCancel" styleClass="button, delete"/>
+        </HBox>
+    </VBox>
+</VBox>

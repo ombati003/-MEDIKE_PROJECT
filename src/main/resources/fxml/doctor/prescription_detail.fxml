@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane styleClass="content-area" xmlns="http://javafx.com/javafx/17"
+  xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.pharmacy.controller.doctor.PrescriptionDetailController">
+  <top>
+    <VBox spacing="15.0" BorderPane.alignment="CENTER">
+      <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+          <Label fx:id="titleLabel" text="Prescription Details" styleClass="page-title">
+            <font>
+              <Font name="System Bold" size="24.0" />
+            </font>
+          </Label>
+          <Label fx:id="prescriptionIdLabel" text="" styleClass="emphasized-text" />
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+          <Label text="Patient:" styleClass="form-label" />
+          <ComboBox fx:id="patientComboBox" prefWidth="300.0" styleClass="form-control" />
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+          <Label text="Status:" styleClass="form-label" />
+          <ComboBox fx:id="statusComboBox" prefWidth="200.0" styleClass="form-control" />
+        </HBox>
+      </children>
+    </VBox>
+  </top>
+  <center>
+    <VBox spacing="15.0" BorderPane.alignment="CENTER">
+      <children>
+        <Label text="Medications:" styleClass="section-label" />
+        <HBox spacing="10.0" alignment="CENTER_RIGHT">
+          <children>
+            <Button mnemonicParsing="false" onAction="#handleAddMedication" text="Add Medication" />
+          </children>
+        </HBox>
+        <TableView fx:id="medicationsTable" VBox.vgrow="ALWAYS">
+          <columns>
+            <TableColumn fx:id="medicineNameColumn" prefWidth="150.0" text="Medicine" />
+            <TableColumn fx:id="dosageColumn" prefWidth="100.0" text="Dosage" />
+            <TableColumn fx:id="durationColumn" prefWidth="100.0" text="Duration" />
+            <TableColumn fx:id="instructionsColumn" prefWidth="200.0" text="Instructions" />
+            <TableColumn fx:id="medicineActionsColumn" prefWidth="100.0" text="Actions" />
+          </columns>
+        </TableView>
+        <Label text="Notes/Instructions:" styleClass="form-label" />
+        <TextArea fx:id="notesTextArea" prefHeight="100.0" wrapText="true" styleClass="form-control" />
+      </children>
+    </VBox>
+  </center>
+  <bottom>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0" BorderPane.alignment="CENTER">
+      <children>
+        <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleCancel" text="Cancel"
+          styleClass="secondary-button" />
+        <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSave"
+          text="Save Changes" styleClass="primary-button" />
+      </children>
+      <padding>
+        <Insets top="20.0" />
+      </padding>
+    </HBox>
+  </bottom>
+  <padding>
+    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+  </padding>
+</BorderPane>
